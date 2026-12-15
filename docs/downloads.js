@@ -10,7 +10,7 @@ function officialLink(value) {
 
 async function showInstaller(entry, channels) {
   const { package: platform, extension } = entry.dataset
-  const version = channels.version
+  const version = channels.versions?.[platform] || channels.version
   if (!/^v\d+\.\d+\.\d+$/.test(version)) return
   const filename = `echo-commons-${version}-${platform}.${extension}`
   const published = officialLink(channels.packages?.[platform])
@@ -28,32 +28,40 @@ async function showInstaller(entry, channels) {
   }
   if (!href) return
   const link = entry.querySelector('a')
-  const destination = new URL(href)
-  if (destination.origin === 'https://github.com' &&
-      destination.pathname.startsWith('/leoLucks/echo-commons/releases/download/')) {
-    const login = new URL('/login', destination.origin)
-    login.searchParams.set('return_to', destination.pathname)
-    link.href = login.href
-    link.textContent = `登录后下载 ${extension.toUpperCase()}`
-  } else {
-    link.href = href
-    link.setAttribute('download', filename)
-  }
+  link.href = href
+  link.setAttribute('download', filename)
   link.hidden = false
   entry.querySelector('.package-status').hidden = true
+  const label = document.createElement('span')
+  label.textContent = ` · ${version}`
+  entry.querySelector('.platform-system')?.append(label)
+  const fallback = officialLink(channels.fallbacks?.[platform])
+  if (fallback && new URL(fallback).pathname.endsWith(`/${filename}`) && fallback !== href) {
+    const backup = document.createElement('a')
+    backup.className = 'button button-download'
+    backup.href = fallback
+    backup.textContent = '备用下载（GitHub）'
+    backup.setAttribute('download', filename)
+    link.after(backup)
+  }
 }
 
 async function showChannels() {
   let channels = {}
   try {
-    const response = await fetch('./channels.json?v=3', { cache: 'no-store' })
+    const response = await fetch('./channels.json', { cache: 'no-cache' })
     if (response.ok) channels = await response.json()
   } catch {
-    // The Node.js installation link is also available without the manifest.
+    // The player link is still available from the self-hosted site.
+  }
+  const currentPlayer = /\/download(?:\/index\.html|\/)$/.test(location.pathname) ? '../' : undefined
+  const player = officialLink(channels.appUrl || currentPlayer)
+  if (player) {
+    for (const link of document.querySelectorAll('[data-web-link]')) link.href = player
   }
   if (typeof channels.version === 'string' && channels.version) {
     const version = document.querySelector('[data-version]')
-    version.textContent = `当前发行版本 ${channels.version}`
+    version.textContent = `最新发行版本 ${channels.version} · 各平台版本见下方`
     version.hidden = false
   }
   await Promise.all([...document.querySelectorAll('[data-package]')].map((entry) => showInstaller(entry, channels)))

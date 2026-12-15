@@ -388,3 +388,5 @@ footer { padding-top: 24px; }
   .platforms li, .platforms li:nth-child(3n + 1), .platforms li:not(:nth-child(3n + 1)), .platforms li:nth-child(n + 4) { padding: 20px; }
   .node-release { padding: 18px 20px; }
 }
+
+.platform-download .button-download + .button-download { margin-inline-start: 8px; }

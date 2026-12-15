@@ -1,10 +1,19 @@
 {
-  "version": "v0.2.1",
+  "version": "v0.2.2",
   "packages": {
-    "android": "https://github.com/leoLucks/echo-commons-downloads/releases/download/v0.2.1/echo-commons-v0.2.1-android.apk",
+    "windows-x64": "https://github.com/leoLucks/echo-commons-downloads/releases/download/v0.2.1/echo-commons-v0.2.1-windows-x64.exe",
     "macos-arm64": "https://github.com/leoLucks/echo-commons-downloads/releases/download/v0.2.1/echo-commons-v0.2.1-macos-arm64.dmg",
     "macos-x64": "https://github.com/leoLucks/echo-commons-downloads/releases/download/v0.2.1/echo-commons-v0.2.1-macos-x64.dmg",
-    "windows-x64": "https://github.com/leoLucks/echo-commons-downloads/releases/download/v0.2.1/echo-commons-v0.2.1-windows-x64.exe"
+    "android": "https://leolucks.github.io/echo-commons-downloads/packages/echo-commons-v0.2.2-android.apk"
+  },
+  "versions": {
+    "windows-x64": "v0.2.1",
+    "macos-arm64": "v0.2.1",
+    "macos-x64": "v0.2.1",
+    "android": "v0.2.2"
+  },
+  "fallbacks": {
+    "android": "https://github.com/leoLucks/echo-commons-downloads/releases/download/v0.2.2/echo-commons-v0.2.2-android.apk"
   },
   "localPackages": false
 }
